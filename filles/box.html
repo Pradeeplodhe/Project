@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<a href="check.html"><h1>Go To main Page</h1></a>
+<body> <center> <h1>
+       <h1> Your fav</h1>
+       <table border="2"> 
+        <thead   >
+            <tr style="text-align: center;"> 
+                <td>Your item</td>
+                <td style="text-align: center;">Available Discount</td>
+                <td>Deleye</td>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+       </table>  </h1></center>
+</body>
+</html>
+<script>
+   let b= document.querySelector("body")
+    let favArr = JSON.parse(localStorage.getItem("shop")) || [];
+ console.log(favArr)
+      table(favArr)
+
+ function table(favArr) {
+     favArr.forEach((ele) => {
+        let row=document.createElement("tr");
+
+        let d1=document.createElement("td")
+          d1.innerText=ele.inp;
+           console.log(ele)
+          
+          let d2=document.createElement("td")
+    d2.innerText=ele.val;
+            // console.log(ele.val)
+
+    let d3=document.createElement("button")
+    d3.innerText="Delete"
+     row.append(d1,d2,d3)
+    //  console.log(d1)
+    //  console.log(row)
+     
+let tb=b.querySelector("tbody")
+      tb.append(row);
+
+     });
+ }
+</script>

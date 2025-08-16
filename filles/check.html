@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DealHawk - Smart Deal Finder</title>
+  <link rel="stylesheet" href="check.css">
+</head>
+<body>
+  <!-- Navbar -->
+   <a href="box.html"><h1>Go to WhislList</h1></a>
+  <nav class="navbar">
+    <div class="logo">DealHawk</div>
+    <button class="login-btn">Login</button>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <h1>Find Best Deals Across All E-Commerce Sites</h1>
+    <p>Amazon, Flipkart, Ajio, Nykaa — Compare Prices & Save Money</p>
+    <input id="inputTag"  type="text" placeholder="Search for a product..." class="search-box">
+    <button id="btn">click me</button>
+  </header>
+
+  <!-- Featured Deals -->
+  <section class="deals">
+    <h2>🔥 Deal of the Day</h2>
+    <div class="deal-cards">
+      <div class="card" id="c1">
+        
+        <!-- <button>Compare & Buy</button> -->
+      </div>
+      <div class="card">
+        
+        <button id="mainbutton">Compare & Buy</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 DealHawk. All rights reserved.</p>
+  </footer>
+</body>
+</html>
+<script>
+  let favArr = JSON.parse(localStorage.getItem("shop")) || [];
+
+  let bdy=document.querySelector("body")
+    let btn=   document.querySelector("#btn")
+       console.log(btn.innerText)
+      //  let inp=bdy.querySelector("#inputTag").innerText;
+    
+       btn.addEventListener("click",insertData)
+      function insertData() {
+        //  let d=document.querySelector(".deals").innerHTML
+         console.log("helll")
+       let x=  document.querySelector("#c1")
+         console.log(x.innerText)
+  
+         let inp=bdy.querySelector("#inputTag").value
+         console.log(inp)
+         let val=Math.floor((Math.random()*100 ));
+
+         x.innerText=inp  + " ====>  " + val +"OFF" ;
+         
+         let mbtn=document.querySelector("#mainbutton")
+         mbtn.addEventListener( "click", function () {
+          
+           let dataObj={inp,val}
+        favArr.push(dataObj)
+         localStorage.setItem("shop", JSON.stringify(favArr));
+    
+       } ) 
+         
+      }
+</script>
